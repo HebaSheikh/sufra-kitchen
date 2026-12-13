@@ -5,10 +5,17 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>سُفرة | مطبخ بيتي مصري — قائمة الطعام والطلب</title>
 <meta name="description" content="سُفرة مطبخ بيتي مصري في المعادي: فطار وملوخية ومحشي وحلويات بيتي، مع توصيل داخل المعادي ودار السلام. شوف القائمة واطلب.">
-<meta name="theme-color" content="#a33327">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%23a33327'/%3E%3Ctext x='32' y='43' font-size='30' font-family='sans-serif' fill='%23fff' text-anchor='middle'%3Eس%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#9c2f22">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:site_name" content="سُفرة — نموذج عرض">
+<meta property="og:title" content="سُفرة | مطبخ بيتي مصري — قائمة الطعام والطلب">
+<meta property="og:description" content="قائمة صغيرة بنعملها صح: فطار، ملوخية، محشي، وحلويات بيتي. توصيل داخل المعادي ودار السلام.">
+<meta name="twitter:card" content="summary">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='32' fill='%239c2f22'/%3E%3Ctext x='32' y='45' font-size='32' font-family='serif' fill='%23fff' text-anchor='middle'%3Eس%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Almarai:wght@400;700&family=Aref+Ruqaa:wght@700&display=swap">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -16,17 +23,19 @@
 
 <header class="site-header">
   <div class="wrap header-inner">
-    <a class="brand" href="#top">
+    <a class="brand" href="#top" aria-label="سُفرة — أول الصفحة">
       <span class="brand-mark" aria-hidden="true">س</span>
       <span class="brand-text"><strong>سُفرة</strong><small>مطبخ بيتي مصري</small></span>
     </a>
+    <span class="status-pill" id="status-pill">بنشوف المواعيد…</span>
     <button class="nav-toggle" aria-expanded="false" aria-controls="site-nav">القائمة</button>
+    <button class="tray-btn" type="button" id="tray-go">السلة <span class="badge" id="tray-badge" hidden>٠</span></button>
     <nav id="site-nav" class="site-nav" aria-label="التنقل الرئيسي">
-      <a href="#menu">قائمة الطعام</a>
+      <a href="#menu">القائمة</a>
       <a href="#how">إزاي بنطبخ</a>
-      <a href="#order">اطلب</a>
+      <a href="#delivery">التوصيل والمواعيد</a>
+      <a href="#order">اطلب دلوقتي</a>
       <a href="#faq">أسئلة</a>
-      <a class="btn btn-primary btn-sm" href="#order">اطلب دلوقتي</a>
     </nav>
   </div>
 </header>
@@ -40,86 +49,299 @@
         <p class="lead">قدر واحد كل يوم، مكوّنات من السوق في نفس الصباح، وقائمة صغيرة بنعملها صح بدل قائمة كبيرة بنعملها بسرعة.</p>
         <div class="hero-actions">
           <a class="btn btn-primary" href="#menu">شوف القائمة</a>
-          <a class="btn btn-ghost" href="#order">اطلب</a>
+          <a class="btn btn-ghost" href="#order">اطلب دلوقتي</a>
         </div>
-        <ul class="badges">
-          <li>توصيل داخل المعادي</li>
+        <ul class="chips">
+          <li>توصيل داخل المعادي ٢٠ ج.م</li>
           <li>حد أدنى ١٥٠ ج.م</li>
           <li>الطلب قبل ٤ عصرًا</li>
         </ul>
       </div>
-      <div class="plate" aria-hidden="true">
-        <svg viewBox="0 0 120 120">
-          <circle cx="60" cy="60" r="52" fill="none" stroke="#e9d4bf" stroke-width="2"/>
-          <circle cx="60" cy="60" r="40" fill="#fbf0e4"/>
-          <path d="M28 66c8-14 18-8 26-16s16 4 24-2 14 6 14 6" fill="none" stroke="#a33327" stroke-width="4" stroke-linecap="round" opacity=".75"/>
-          <path d="M30 80c10-8 20 0 30-6s20 2 28-4" fill="none" stroke="#d99a2b" stroke-width="4" stroke-linecap="round" opacity=".8"/>
-          <circle cx="44" cy="46" r="5" fill="#7a9e4b" opacity=".85"/>
-          <circle cx="72" cy="42" r="4" fill="#a33327" opacity=".7"/>
-          <circle cx="88" cy="58" r="3.5" fill="#7a9e4b" opacity=".8"/>
-        </svg>
-        <span class="tag">قدر اليوم</span>
-      </div>
+      <figure class="pot-card">
+        <p class="pot-label">قدر النهاردة</p>
+        <h3>ملوخية بالدجاج</h3>
+        <p>ملوخية مفرومة بالسكينة، دجاج بلدي، وأرز مصري بالشعرية. الكمية محدودة، والطلب قبل ٤ عصرًا.</p>
+        <p class="pot-price">١٤٠ ج.م للطبق</p>
+        <button class="btn" type="button" data-add="molokhia">أضف قدر النهاردة</button>
+      </figure>
     </div>
   </section>
 
-  <section id="menu">
+  <div class="menu-bar">
+    <div class="menu-bar-inner" role="tablist" aria-label="أقسام القائمة">
+      <button class="cat-btn" type="button" role="tab" data-cat="all" aria-selected="true">الكل</button>
+      <button class="cat-btn" type="button" role="tab" data-cat="breakfast" aria-selected="false">فطار</button>
+      <button class="cat-btn" type="button" role="tab" data-cat="lunch" aria-selected="false">غدا</button>
+      <button class="cat-btn" type="button" role="tab" data-cat="sweets" aria-selected="false">حلويات</button>
+      <button class="cat-btn" type="button" role="tab" data-cat="drinks" aria-selected="false">مشروبات</button>
+    </div>
+  </div>
+
+  <section class="section section--tight" id="menu">
     <div class="wrap">
-      <div class="section-head reveal">
+      <div class="section-head">
         <h2>قائمة الطعام</h2>
         <p>الأسعار بالجنيه المصري. القائمة بتتغير حسب الموسم، وبنقولك قبل ما تطلب لو صنف خلص.</p>
       </div>
-
-      <div class="tabs" role="tablist" aria-label="أقسام القائمة">
-        <button class="tab" role="tab" aria-selected="true" aria-controls="panel-breakfast" id="tab-breakfast">فطار</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-lunch" id="tab-lunch">غدا</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-sweets" id="tab-sweets">حلويات</button>
-        <button class="tab" role="tab" aria-selected="false" aria-controls="panel-drinks" id="tab-drinks">مشروبات</button>
-      </div>
-
-      <div class="menu-panel active" id="panel-breakfast" role="tabpanel" aria-labelledby="tab-breakfast">
-        <ul class="menu-list">
-          <li class="menu-item"><h3>فول بالزيت الحار والطحينة</h3><span class="price">٤٥ <small>ج.م</small></span><p>فول بلدي على نار هادية، طحينة وليمون وزيت حار على الوش.</p></li>
-          <li class="menu-item"><h3>طعمية (٦ قطع)</h3><span class="price">٣٥ <small>ج.م</small></span><p>مقرمشة من برّه وطرية من جوّه، تتقلي على الطلب.</p></li>
-          <li class="menu-item"><h3>شكشوكة بالبيض</h3><span class="price">٦٥ <small>ج.م</small></span><p>طماطم وفلفل أخضر وبيض بلدي، مع عيش بلدي.</p></li>
-          <li class="menu-item"><h3>بسطرمة بالبيض</h3><span class="price">٨٥ <small>ج.م</small></span><p>بسطرمة مقطعة رقيق مع بيض مخفوق وشمعة سمنة.</p></li>
-          <li class="menu-item"><h3>جبنة قريش بالزيت والزعتر</h3><span class="price">٥٥ <small>ج.م</small></span><p>قريش طازة، زيت زيتون وزعتر بلدي، مع خيار وطماطم.</p></li>
-        </ul>
-      </div>
-
-      <div class="menu-panel" id="panel-lunch" role="tabpanel" aria-labelledby="tab-lunch">
-        <ul class="menu-list">
-          <li class="menu-item"><h3>ملوخية بالدجاج</h3><span class="price">١٤٠ <small>ج.م</small></span><p>ملوخية مفرومة بالسكينة، دجاج بلدي، وأرز مصري بالشعرية.</p></li>
-          <li class="menu-item"><h3>كفتة مشوية</h3><span class="price">١٦٠ <small>ج.م</small></span><p>لحم مفروم مع بهارات البيت، مشوية على الفحم، مع سلطة وطحينة.</p></li>
-          <li class="menu-item"><h3>رز معمر باللبن</h3><span class="price">١٢٠ <small>ج.م</small></span><p>رز باللبن والكريمة في الفرن، طبق يكفي شخصين.</p></li>
-          <li class="menu-item"><h3>محشي مشكل</h3><span class="price">١٥٠ <small>ج.م</small></span><p>ورق عنب وكوسة وباذنجان، محشي بالخلطة المصرية.</p></li>
-          <li class="menu-item"><h3>بامية باللحمة</h3><span class="price">١٣٠ <small>ج.م</small></span><p>بامية صغيرة بلدي مع لحم ضاني ومرقة طماطم.</p></li>
-          <li class="menu-item"><h3>صينية بطاطس باللحمة</h3><span class="price">١٤٠ <small>ج.م</small></span><p>بطاطس وشرائح لحمة في صينية واحدة على الفرن.</p></li>
-        </ul>
-      </div>
-
-      <div class="menu-panel" id="panel-sweets" role="tabpanel" aria-labelledby="tab-sweets">
-        <ul class="menu-list">
-          <li class="menu-item"><h3>أم علي</h3><span class="price">٧٥ <small>ج.م</small></span><p>بالقشطة والمكسرات، تتسوى على الطلب وتوصلك سخنة.</p></li>
-          <li class="menu-item"><h3>رز بلبن</h3><span class="price">٥٠ <small>ج.م</small></span><p>باللبن الطازة والقرفة على الوش.</p></li>
-          <li class="menu-item"><h3>بسبوسة بالقشطة</h3><span class="price">٤٥ <small>ج.م</small></span><p>قطعة كبيرة تكفي اتنين، مع شربات خفيف.</p></li>
-        </ul>
-      </div>
-
-      <div class="menu-panel" id="panel-drinks" role="tabpanel" aria-labelledby="tab-drinks">
-        <ul class="menu-list">
-          <li class="menu-item"><h3>شاي كشري</h3><span class="price">٢٥ <small>ج.م</small></span><p>شاي مصري ثقيل بالنعناع.</p></li>
-          <li class="menu-item"><h3>قهوة تركي</h3><span class="price">٣٥ <small>ج.م</small></span><p>على الرملة، سادة أو مظبوط.</p></li>
-          <li class="menu-item"><h3>ليمون بالنعناع</h3><span class="price">٤٥ <small>ج.م</small></span><p>ليمون طازة ونعناع بلدي، من غير سكر زيادة.</p></li>
-          <li class="menu-item"><h3>سوبيا</h3><span class="price">٤٠ <small>ج.م</small></span><p>باللبن وجوز الهند، تقدم ساقعة.</p></li>
-        </ul>
-      </div>
-
-      <p class="menu-note">الأصناف النباتية معلَّمة عند الطلب. الأسعار لا تشمل رسوم التوصيل (٢٠ ج.م داخل المعادي).</p>
+        <section class="menu-group" data-cat="breakfast">
+          <h3>فطار</h3>
+          <div class="menu-grid">
+          <article class="dish" data-id="foul" data-name="فول بالزيت الحار والطحينة" data-price="45">
+            <div>
+              <h4>فول بالزيت الحار والطحينة <span class="veg-dot">نباتي</span></h4>
+              <p>فول بلدي على نار هادية، طحينة وليمون وزيت حار على الوش.</p>
+            </div>
+            <span class="price">٤٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص فول بالزيت الحار والطحينة">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود فول بالزيت الحار والطحينة">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="taameya" data-name="طعمية (٦ قطع)" data-price="35">
+            <div>
+              <h4>طعمية (٦ قطع) <span class="veg-dot">نباتي</span></h4>
+              <p>مقرمشة من برّه وطرية من جوّه، تتقلي على الطلب.</p>
+            </div>
+            <span class="price">٣٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص طعمية (٦ قطع)">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود طعمية (٦ قطع)">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="shakshuka" data-name="شكشوكة بالبيض" data-price="65">
+            <div>
+              <h4>شكشوكة بالبيض <span class="veg-dot">نباتي</span></h4>
+              <p>طماطم وفلفل أخضر وبيض بلدي، مع عيش بلدي.</p>
+            </div>
+            <span class="price">٦٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص شكشوكة بالبيض">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود شكشوكة بالبيض">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="basturma" data-name="بسطرمة بالبيض" data-price="85">
+            <div>
+              <h4>بسطرمة بالبيض </h4>
+              <p>بسطرمة مقطعة رقيق مع بيض مخفوق وشمعة سمنة.</p>
+            </div>
+            <span class="price">٨٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص بسطرمة بالبيض">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود بسطرمة بالبيض">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="areesh" data-name="جبنة قريش بالزيت والزعتر" data-price="55">
+            <div>
+              <h4>جبنة قريش بالزيت والزعتر <span class="veg-dot">نباتي</span></h4>
+              <p>قريش طازة، زيت زيتون وزعتر بلدي، مع خيار وطماطم.</p>
+            </div>
+            <span class="price">٥٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص جبنة قريش بالزيت والزعتر">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود جبنة قريش بالزيت والزعتر">+</button>
+            </span>
+          </article>
+          </div>
+        </section>
+        <section class="menu-group" data-cat="lunch">
+          <h3>غدا</h3>
+          <div class="menu-grid">
+          <article class="dish" data-id="molokhia" data-name="ملوخية بالدجاج" data-price="140">
+            <div>
+              <h4>ملوخية بالدجاج <span class="pop-tag">الأكثر طلبًا</span></h4>
+              <p>ملوخية مفرومة بالسكينة، دجاج بلدي، وأرز مصري بالشعرية.</p>
+            </div>
+            <span class="price">١٤٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص ملوخية بالدجاج">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود ملوخية بالدجاج">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="kofta" data-name="كفتة مشوية" data-price="160">
+            <div>
+              <h4>كفتة مشوية </h4>
+              <p>لحم مفروم مع بهارات البيت، مشوية على الفحم، مع سلطة وطحينة.</p>
+            </div>
+            <span class="price">١٦٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص كفتة مشوية">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود كفتة مشوية">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="roz-moammar" data-name="رز معمر باللبن" data-price="120">
+            <div>
+              <h4>رز معمر باللبن <span class="veg-dot">نباتي</span></h4>
+              <p>رز باللبن والكريمة في الفرن، طبق يكفي شخصين.</p>
+            </div>
+            <span class="price">١٢٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص رز معمر باللبن">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود رز معمر باللبن">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="mahshi" data-name="محشي مشكل" data-price="150">
+            <div>
+              <h4>محشي مشكل <span class="veg-dot">نباتي</span><span class="pop-tag">الأكثر طلبًا</span></h4>
+              <p>ورق عنب وكوسة وباذنجان، محشي بالخلطة المصرية.</p>
+            </div>
+            <span class="price">١٥٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص محشي مشكل">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود محشي مشكل">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="bamia" data-name="بامية باللحمة" data-price="130">
+            <div>
+              <h4>بامية باللحمة </h4>
+              <p>بامية صغيرة بلدي مع لحم ضاني ومرقة طماطم.</p>
+            </div>
+            <span class="price">١٣٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص بامية باللحمة">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود بامية باللحمة">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="batates" data-name="صينية بطاطس باللحمة" data-price="140">
+            <div>
+              <h4>صينية بطاطس باللحمة </h4>
+              <p>بطاطس وشرائح لحمة في صينية واحدة على الفرن.</p>
+            </div>
+            <span class="price">١٤٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص صينية بطاطس باللحمة">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود صينية بطاطس باللحمة">+</button>
+            </span>
+          </article>
+          </div>
+        </section>
+        <section class="menu-group" data-cat="sweets">
+          <h3>حلويات</h3>
+          <div class="menu-grid">
+          <article class="dish" data-id="omm-ali" data-name="أم علي" data-price="75">
+            <div>
+              <h4>أم علي <span class="veg-dot">نباتي</span><span class="pop-tag">الأكثر طلبًا</span></h4>
+              <p>بالقشطة والمكسرات، تتسوى على الطلب وتوصلك سخنة.</p>
+            </div>
+            <span class="price">٧٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص أم علي">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود أم علي">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="roz-bel-laban" data-name="رز بلبن" data-price="50">
+            <div>
+              <h4>رز بلبن <span class="veg-dot">نباتي</span></h4>
+              <p>باللبن الطازة والقرفة على الوش.</p>
+            </div>
+            <span class="price">٥٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص رز بلبن">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود رز بلبن">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="basbousa" data-name="بسبوسة بالقشطة" data-price="45">
+            <div>
+              <h4>بسبوسة بالقشطة <span class="veg-dot">نباتي</span></h4>
+              <p>قطعة كبيرة تكفي اتنين، مع شربات خفيف.</p>
+            </div>
+            <span class="price">٤٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص بسبوسة بالقشطة">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود بسبوسة بالقشطة">+</button>
+            </span>
+          </article>
+          </div>
+        </section>
+        <section class="menu-group" data-cat="drinks">
+          <h3>مشروبات</h3>
+          <div class="menu-grid">
+          <article class="dish" data-id="tea" data-name="شاي كشري" data-price="25">
+            <div>
+              <h4>شاي كشري <span class="veg-dot">نباتي</span></h4>
+              <p>شاي مصري ثقيل بالنعناع.</p>
+            </div>
+            <span class="price">٢٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص شاي كشري">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود شاي كشري">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="coffee" data-name="قهوة تركي" data-price="35">
+            <div>
+              <h4>قهوة تركي <span class="veg-dot">نباتي</span></h4>
+              <p>على الرملة، سادة أو مظبوط.</p>
+            </div>
+            <span class="price">٣٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص قهوة تركي">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود قهوة تركي">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="lemon" data-name="ليمون بالنعناع" data-price="45">
+            <div>
+              <h4>ليمون بالنعناع <span class="veg-dot">نباتي</span></h4>
+              <p>ليمون طازة ونعناع بلدي، من غير سكر زيادة.</p>
+            </div>
+            <span class="price">٤٥ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص ليمون بالنعناع">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود ليمون بالنعناع">+</button>
+            </span>
+          </article>
+          <article class="dish" data-id="sobeya" data-name="سوبيا" data-price="40">
+            <div>
+              <h4>سوبيا <span class="veg-dot">نباتي</span></h4>
+              <p>باللبن وجوز الهند، تقدم ساقعة.</p>
+            </div>
+            <span class="price">٤٠ ج.م</span>
+            <button class="add-btn" type="button">أضف للسلة</button>
+            <span class="stepper" hidden>
+              <button class="minus" type="button" aria-label="أنقص سوبيا">−</button>
+              <span class="qty" aria-live="polite">١</span>
+              <button class="plus" type="button" aria-label="زود سوبيا">+</button>
+            </span>
+          </article>
+          </div>
+        </section>
+      <p class="menu-note">الأصناف النباتية معلَّمة. الأسعار لا تشمل رسوم التوصيل (٢٠ ج.م داخل المعادي).</p>
     </div>
   </section>
 
-  <section id="how">
+  <section class="section" id="how">
     <div class="wrap">
       <div class="section-head reveal">
         <h2>إزاي بنطبخ</h2>
@@ -133,11 +355,43 @@
     </div>
   </section>
 
-  <section id="order">
+  <section class="section section--tight" id="delivery">
+    <div class="wrap">
+      <div class="grid grid-3">
+        <div class="card reveal">
+          <h3>مواعيد العمل</h3>
+          <ul class="hours">
+            <li><span>السبت – الخميس</span><strong>٨ ص – ١١ م</strong></li>
+            <li><span>الجمعة</span><strong>١ م – ١١ م</strong></li>
+            <li><span>آخر ميعاد للطلب</span><strong>٤ عصرًا</strong></li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>التوصيل</h3>
+          <ul class="hours">
+            <li><span>المعادي ودار السلام</span><strong>٢٠ ج.م</strong></li>
+            <li><span>الحد الأدنى للطلب</span><strong>١٥٠ ج.م</strong></li>
+            <li><span>متوسط التوصيل</span><strong>٤٥ دقيقة</strong></li>
+          </ul>
+        </div>
+        <div class="card reveal">
+          <h3>الاستلام من المطبخ</h3>
+          <ul class="hours">
+            <li><span>العنوان</span><strong>شارع ٩، المعادي</strong></li>
+            <li><span>الاستلام</span><strong>من غير رسوم</strong></li>
+            <li><span>الحجز</span><strong>قبل ساعة</strong></li>
+          </ul>
+          <p class="menu-note">العنوان افتراضي لأغراض العرض.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="order">
     <div class="wrap">
       <div class="section-head reveal">
         <h2>اطلب من سُفرة</h2>
-        <p>اكتب طلبك ونتواصل معاك لتأكيد الوقت والسعر النهائي.</p>
+        <p>اختار من القائمة، والسلة بتتحسب لوحدها. بعدها كمّل بياناتك ونتواصل معاك لتأكيد الوقت.</p>
       </div>
       <div class="order-grid">
         <div class="card">
@@ -175,14 +429,14 @@
                 <span class="error-msg" role="alert"></span>
               </div>
             </div>
-            <div class="field" id="address-field">
+            <div class="field">
               <label for="o-address">العنوان <span class="hint">(لو توصيل)</span></label>
               <input id="o-address" name="address" type="text" autocomplete="street-address" placeholder="الشارع، رقم العمارة، الدور">
               <span class="error-msg" role="alert"></span>
             </div>
             <div class="field">
               <label for="o-items">الأصناف المطلوبة</label>
-              <textarea id="o-items" name="items" placeholder="مثال: ملوخية بالدجاج ×٢، أم علي ×١"></textarea>
+              <textarea id="o-items" name="items" placeholder="اختار من القائمة فوق، أو اكتب طلبك هنا"></textarea>
               <span class="error-msg" role="alert"></span>
             </div>
             <div class="field">
@@ -190,37 +444,28 @@
               <input id="o-notes" name="notes" type="text" placeholder="مثال: ملوخية من غير شطة">
             </div>
             <button class="btn btn-primary btn-block" type="submit">أرسل الطلب</button>
-            <button class="btn btn-wa btn-block" type="button" data-demo-wa style="margin-top:.55rem">اطلب على واتساب</button>
-            <div class="preview" id="preview" aria-live="polite">
-              <h3>ملخص الطلب</h3>
-              <dl></dl>
-              <p class="note">هذا نموذج تجريبي، فالبيانات لم تُرسل إلى أي جهة. في الموقع الحقيقي يوصل الطلب للمطبخ مع تأكيد بالوقت.</p>
+            <div class="confirm" id="confirm" aria-live="polite">
+              <p class="code" id="order-code">سُف-٠٠٠٠</p>
+              <p id="confirm-total"></p>
+              <p>هذا نموذج تجريبي، فالبيانات لم تُرسل إلى أي جهة. في الموقع الحقيقي يوصل الطلب للمطبخ مع تأكيد بالوقت.</p>
             </div>
           </form>
         </div>
 
-        <div>
-          <div class="card">
-            <h3 style="margin-top:0">مواعيد العمل</h3>
-            <ul class="hours">
-              <li><span>السبت – الخميس</span><span>٨ ص – ١١ م</span></li>
-              <li><span>الجمعة</span><span>١ م – ١١ م</span></li>
-              <li><span>آخر ميعاد للطلب</span><span>٤ عصرًا</span></li>
-            </ul>
-            <h3 style="margin-top:1.2rem">التوصيل</h3>
-            <ul class="hours">
-              <li><span>المعادي ودار السلام</span><span>٢٠ ج.م</span></li>
-              <li><span>الحد الأدنى للطلب</span><span>١٥٠ ج.م</span></li>
-              <li><span>متوسط التوصيل</span><span>٤٥ دقيقة</span></li>
-            </ul>
-            <p style="font-size:.85rem;color:var(--muted);margin:.9rem 0 0">العنوان: شارع ٩، المعادي — العنوان افتراضي لأغراض العرض.</p>
-          </div>
+        <div class="card">
+          <h3 style="margin-top:0">ملخص الطلب</h3>
+          <ul class="summary-list" id="summary-list">
+            <li>لسه مفيش أصناف. اختار من القائمة فوق.</li>
+          </ul>
+          <div class="summary-total"><span>إجمالي الأصناف</span><span id="summary-total">٠ ج.م</span></div>
+          <p class="progress-note" id="progress-note">الحد الأدنى للطلب ١٥٠ ج.م، والتوصيل داخل المعادي ٢٠ ج.م.</p>
+          <p class="menu-note">الإجمالي النهائي مع رسوم التوصيل يتأكد مع المطبخ قبل التحضير.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
+  <section class="section" id="faq">
     <div class="wrap">
       <div class="section-head reveal"><h2>أسئلة متكررة</h2></div>
       <details open>
@@ -250,13 +495,13 @@
         <span class="brand-mark" aria-hidden="true">س</span>
         <span class="brand-text"><strong>سُفرة</strong><small>مطبخ بيتي مصري</small></span>
       </a>
-      <p style="font-size:.88rem;margin-top:.8rem">قدر واحد كل يوم، مكوّنات طازة، وتوصيل داخل المعادي.</p>
+      <p style="font-size:.88rem;margin-top:.9rem;color:#cbb2a6">أكل بيتي على نار هادية، يوصلك زي ما اتطبخ في بيتنا.</p>
     </div>
     <div>
       <h4>روابط</h4>
       <ul>
-        <li><a href="#menu">قائمة الطعام</a></li>
-        <li><a href="#how">إزاي بنطبخ</a></li>
+        <li><a href="#menu">القائمة</a></li>
+        <li><a href="#delivery">التوصيل والمواعيد</a></li>
         <li><a href="#order">اطلب</a></li>
         <li><a href="#faq">أسئلة متكررة</a></li>
       </ul>
@@ -264,15 +509,25 @@
     <div>
       <h4>تواصل</h4>
       <ul>
-        <li>موبايل: 0100 000 0000</li>
         <li>واتساب: 0100 000 0000</li>
-        <li>السبت – الخميس ٨ ص – ١١ م</li>
+        <li>هاتف: 0100 000 0000</li>
         <li>المعادي، القاهرة</li>
+        <li>يوميًا من ٨ ص إلى ١١ م</li>
       </ul>
     </div>
   </div>
-  <p class="demo-note">هذا موقع تجريبي صُمّم كعيّنة أعمال. اسم المطبخ والقائمة والأسعار ورقم التواصل كلها افتراضية، والموقع لا يمثّل أي عميل حقيقي. © <span id="year">2026</span> سُفرة — نموذج عرض.</p>
+  <p class="demo-note">هذا موقع تجريبي صُمّم كعيّنة أعمال. الاسم التجاري والقائمة والأسعار وأرقام التواصل كلها افتراضية، ولا يمثّل الموقع أي عميل حقيقي. © <span id="year">2026</span> سُفرة — نموذج عرض.</p>
 </footer>
+
+<div class="tray-bar" id="tray-bar" data-empty="true">
+  <div class="tray-bar-inner">
+    <div class="tray-info">
+      <span class="count" id="tray-count">السلة فاضية</span>
+      <span class="total" id="tray-total">٠ ج.م</span>
+    </div>
+    <button class="btn btn-primary" type="button" id="tray-go-2">كمّل الطلب</button>
+  </div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <script src="app.js"></script>
