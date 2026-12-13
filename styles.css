@@ -252,3 +252,35 @@ a.card:hover .media img,.card:hover .card-media img{transform:scale(1.05)}
 .gallery figcaption{position:absolute;inset-inline:0;bottom:0;padding:.9rem .8rem .7rem;color:#fff;font-size:.86rem;font-weight:700;
   background:linear-gradient(to top,rgba(0,0,0,.62),transparent)}
 @media (prefers-reduced-motion:reduce){.media img{transition:none}}
+
+/* ---------- pot card (سُفرة) ---------- */
+.pot-card{padding:0;overflow:hidden}
+.pot-media{aspect-ratio:3/2;border-radius:0;position:relative}
+.pot-body{padding:1rem 1.1rem 1.15rem}
+.pot-body h3{margin:.1em 0 .35em}
+.pot-body p{margin:0 0 .95rem;font-size:.92rem;line-height:1.85}
+.pot-label{position:absolute;top:.7rem;inset-inline-start:.7rem;background:rgba(255,255,255,.95);color:var(--brand-dark);
+  font-size:.76rem;font-weight:700;border-radius:999px;padding:.28em .8em;box-shadow:0 4px 12px rgba(0,0,0,.16)}
+.pot-actions{display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.pot-actions .btn{margin-top:0}
+.pot-price{font-size:1.02rem;font-weight:700;margin:0;color:#fff}
+
+/* ---------- scroll progress ---------- */
+.scroll-progress{position:fixed;inset-inline:0;top:0;height:3px;z-index:70;background:transparent;pointer-events:none}
+.scroll-progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--brand),var(--accent));transition:width .08s linear}
+
+/* ---------- image loading state ---------- */
+.media{background-image:linear-gradient(100deg,#e9e4da 8%,#f4f0e8 18%,#e9e4da 33%);background-size:200% 100%;animation:shimmer 1.4s linear infinite}
+.media img{opacity:1}
+.media.loaded{animation:none;background:#e9e4da}
+@keyframes shimmer{0%{background-position:120% 0}100%{background-position:-20% 0}}
+@media (prefers-reduced-motion:reduce){.media{animation:none}.media img{transition:none;opacity:1}}
+
+/* ---------- reveal stagger ---------- */
+.reveal{will-change:opacity,transform}
+.grid .reveal:nth-child(2){transition-delay:.06s}
+.grid .reveal:nth-child(3){transition-delay:.12s}
+.grid .reveal:nth-child(4){transition-delay:.18s}
+
+/* ---------- pressed states ---------- */
+.btn:active,.add-btn:active,.cat-btn:active,.tray-btn:active{transform:translateY(1px) scale(.995)}
