@@ -19,6 +19,7 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<div class="scroll-progress" aria-hidden="true"><span id="scroll-progress"></span></div>
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 
 <header class="site-header">
@@ -58,12 +59,15 @@
         </ul>
       </div>
       <figure class="pot-card">
-        <div class="media pot-media"><img src="https://images.pexels.com/photos/29253325/pexels-photo-29253325.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/29253325/pexels-photo-29253325.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/29253325/pexels-photo-29253325.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:860px) 92vw, 40vw" alt="سفرة أكل بيتي على طاولة" width="960" height="640" fetchpriority="high" decoding="async" class=""></div>
-        <p class="pot-label">قدر النهاردة</p>
-        <h3>ملوخية بالدجاج</h3>
-        <p>ملوخية مفرومة بالسكينة، دجاج بلدي، وأرز مصري بالشعرية. الكمية محدودة، والطلب قبل ٤ عصرًا.</p>
-        <p class="pot-price">١٤٠ ج.م للطبق</p>
-        <button class="btn" type="button" data-add="molokhia">أضف قدر النهاردة</button>
+        <div class="media pot-media"><img src="img/hero.svg" alt="سفرة أكل بيتي على طاولة" width="820" height="547" fetchpriority="high" decoding="async"><span class="pot-label">قدر النهاردة</span></div>
+        <div class="pot-body">
+          <h3>ملوخية بالدجاج</h3>
+          <p>ملوخية مفرومة بالسكينة ودجاج بلدي وأرز بالشعرية. الكمية محدودة، والطلب قبل ٤ عصرًا.</p>
+          <div class="pot-actions">
+            <span class="pot-price">١٤٠ ج.م للطبق</span>
+            <button class="btn" type="button" data-add="molokhia">أضف للسلة</button>
+          </div>
+        </div>
       </figure>
     </div>
   </section>
@@ -350,9 +354,9 @@
         <p>صور توضيحية للأطباق اللي بنعملها، مش صور عملاء.</p>
       </div>
       <div class="gallery">
-        <figure class="media reveal"><img src="https://images.pexels.com/photos/36958915/pexels-photo-36958915.jpeg?auto=compress&cs=tinysrgb&w=480" srcset="https://images.pexels.com/photos/36958915/pexels-photo-36958915.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/36958915/pexels-photo-36958915.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:620px) 92vw, 300px" alt="طبق كفتة مشوية" width="960" height="640" loading="lazy" decoding="async" class=""><figcaption>كفتة مشوية</figcaption></figure>
-        <figure class="media reveal"><img src="https://images.pexels.com/photos/15794016/pexels-photo-15794016.jpeg?auto=compress&cs=tinysrgb&w=480" srcset="https://images.pexels.com/photos/15794016/pexels-photo-15794016.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/15794016/pexels-photo-15794016.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:620px) 92vw, 300px" alt="حلويات شرقية في أطباق صغيرة" width="960" height="640" loading="lazy" decoding="async" class=""><figcaption>حلويات البيت</figcaption></figure>
-        <figure class="media reveal"><img src="https://images.pexels.com/photos/31330206/pexels-photo-31330206.jpeg?auto=compress&cs=tinysrgb&w=480" srcset="https://images.pexels.com/photos/31330206/pexels-photo-31330206.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/31330206/pexels-photo-31330206.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:620px) 92vw, 300px" alt="قهوة تركي على الرملة" width="960" height="640" loading="lazy" decoding="async" class=""><figcaption>قهوة على الرملة</figcaption></figure>
+        <figure class="media reveal"><img src="img/kofta.svg" alt="طبق كفتة مشوية" width="960" height="640" loading="lazy" decoding="async" class=""><figcaption>كفتة مشوية</figcaption></figure>
+        <figure class="media reveal"><img src="img/sweets.svg" alt="حلويات شرقية في أطباق صغيرة" width="960" height="640" loading="lazy" decoding="async" class=""><figcaption>حلويات البيت</figcaption></figure>
+        <figure class="media reveal"><img src="img/coffee.svg" alt="قهوة تركي على الرملة" width="960" height="640" loading="lazy" decoding="async" class=""><figcaption>قهوة على الرملة</figcaption></figure>
       </div>
     </div>
   </section>
@@ -362,7 +366,7 @@
         <h2>إزاي بنطبخ</h2>
         <p>ثلاث قواعد بسيطة، عشان الأكل يوصلك طازة مش معاد تسخينه.</p>
       </div>
-      <div class="media media--band reveal" style="margin-bottom:1.2rem"><img src="https://images.pexels.com/photos/696205/pexels-photo-696205.jpeg?auto=compress&cs=tinysrgb&w=960" srcset="https://images.pexels.com/photos/696205/pexels-photo-696205.jpeg?auto=compress&cs=tinysrgb&w=480 480w, https://images.pexels.com/photos/696205/pexels-photo-696205.jpeg?auto=compress&cs=tinysrgb&w=960 960w" sizes="(max-width:1080px) 92vw, 1020px" alt="سوق خضار وفاكهة" width="960" height="640" loading="lazy" decoding="async" class=""></div>
+      <div class="media media--band reveal" style="margin-bottom:1.2rem"><img src="img/market.svg" alt="سوق خضار وفاكهة" width="960" height="640" loading="lazy" decoding="async" class=""></div>
       <ol class="steps reveal">
         <li><div><strong>شراء في نفس اليوم</strong><span>الخضار واللحمة بنجيبهم من السوق الصبح، وبنطبخ على عدد الطلبات.</span></div></li>
         <li><div><strong>قدر واحد لكل طلب</strong><span>ملوخية ومحشي بنعملهم على دفعات صغيرة، عشان الطعم يفضل زي ما هو.</span></div></li>
