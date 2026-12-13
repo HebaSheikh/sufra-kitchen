@@ -51,4 +51,6 @@ python3 -m http.server 8000
 
 نص الترخيص: https://www.pexels.com/license/
 
-الصور تُحمَّل من شبكة Pexels بمقاسين (480 و960 بكسل) عبر `srcset`، مع `loading="lazy"` لكل صورة أسفل الشاشة الأولى و`fetchpriority="high"` لصورة الهيرو.
+الصور مخزّنة داخل المستودع في مجلد `img/` (ملفات SVG تحتوي الصورة بصيغة WebP بداخلها) وتُقدَّم من GitHub Pages نفسه، بدون أي اعتماد على شبكة خارجية. كل صورة محسّنة بمقاس مناسب للعرض و`loading="lazy"` لكل صورة أسفل الشاشة الأولى.
+
+الأسماء داخل `img/`: hero، kofta، sweets، coffee، market (سُفرة) / hero، ac، repair، install، appliance، areas (أُلفة).
