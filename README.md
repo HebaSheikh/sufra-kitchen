@@ -36,3 +36,19 @@ python3 -m http.server 8000
 | `index.html` | الصفحة كاملة: الهيرو، القائمة، التوصيل، الطلب، الأسئلة |
 | `styles.css` | التصميم، RTL، استجابة الموبايل |
 | `app.js` | السلة، الفلتر، حالة المطبخ، التحقق من النموذج |
+
+## صور الموقع والترخيص
+
+الصور من Pexels، ورخصة Pexels تسمح بالاستخدام التجاري مجانًا بدون إلزام بنسبة. الصور مستخدمة هنا في نموذج عرض فقط، وليست صور أطباق حقيقية من مطبخ العميل.
+
+| مكان الصورة | رابط الصورة | الترخيص |
+| --- | --- | --- |
+| صورة الهيرو (سفرة أكل) | https://www.pexels.com/photo/29253325/ | Pexels License |
+| معرض المطبخ — كفتة | https://www.pexels.com/photo/36958915/ | Pexels License |
+| معرض المطبخ — حلويات | https://www.pexels.com/photo/15794016/ | Pexels License |
+| معرض المطبخ — قهوة تركي | https://www.pexels.com/photo/31330206/ | Pexels License |
+| صورة السوق | https://www.pexels.com/photo/696205/ | Pexels License |
+
+نص الترخيص: https://www.pexels.com/license/
+
+الصور تُحمَّل من شبكة Pexels بمقاسين (480 و960 بكسل) عبر `srcset`، مع `loading="lazy"` لكل صورة أسفل الشاشة الأولى و`fetchpriority="high"` لصورة الهيرو.
